@@ -1,0 +1,1364 @@
+on_game_started = {
+	on_actions = {
+		on_anb_bpm_game_started
+	}
+}
+
+on_anb_bpm_game_started = {
+	effect = {
+		every_country = {
+			ig:ig_armed_forces = {
+				# Anbennar
+				if = {
+					limit = {
+						owner = {
+							c:A01 ?= this
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_elan_vital
+				}
+				# Gnomes
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:cliff_gnome
+								country_has_primary_culture = cu:creek_gnome
+								country_has_primary_culture = cu:glacier_gnome
+							}
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_self_strengthening
+				}
+				# Ghankedhen
+				else_if = {
+					limit = {
+						owner = {
+							c:R02 ?= this
+						}
+					}
+					set_interest_group_name = ig_paravimata_rangers
+					remove_ideology = ideology_jingoist
+					add_ideology = ideology_elite_core
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_self_supplied_arms
+					set_ig_trait = ig_trait:ig_trait_self_strengthening
+				}
+				# Konolkhatep
+				else_if = {
+					limit = {
+						owner = {
+							c:L01 ?= this
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_rebel_ahati
+					set_ig_trait = ig_trait:ig_trait_ahati_support
+					set_ig_trait = ig_trait:ig_trait_ahati_glory
+					set_interest_group_name = ig_ahati_legions
+					remove_ideology = ideology_loyalist
+					remove_ideology = ideology_patriotic
+					add_ideology = ideology_ahati
+					add_ideology = ideology_ahati_military
+				}
+				# Generic Goblin. Add unique gobbo AF above so else_if targets it first
+				else_if = {
+					limit = {
+						owner = {
+							any_primary_culture = {	#goblins only, no hobgobs allowed!
+								has_discrimination_trait_group = heritage_group_goblinoid
+							}
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_parochial_leadership
+					set_ig_trait = ig_trait:ig_trait_self_supplied_arms
+					set_ig_trait = ig_trait:ig_trait_goblin_wave
+				}
+
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:dustman
+								country_has_primary_culture = cu:steadsman
+								country_has_primary_culture = cu:horizon_elf
+								country_has_primary_culture = cu:ynngarder_half_orc
+							}
+						}
+					}
+					add_ideology = ideology_rangerism
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+
+				else_if = {
+					limit = {
+						owner = { c:A33 ?= this }
+					}
+					set_interest_group_name = ig_order_of_st_aldresia
+					add_ideology = ideology_aldresian
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				# Liong Legion of Busilar
+				else_if = {
+					limit = {
+						owner = { c:A09 ?= this }
+					}
+					set_interest_group_name = ig_lion_legion
+					remove_ideology = ideology_loyalist
+					add_ideology = ideology_ravelian_brotherhood
+					
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				# Lake Fed
+				else_if = {
+					limit = {
+						owner = { c:E01 ?= this }
+					}
+					set_interest_group_name = ig_lake_soldiers
+					remove_ideology = ideology_loyalist
+					add_ideology = ideology_triunic_soldiers
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				# Jadd Empire
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:F01 ?= this
+								c:R01 ?= this
+							}
+						}
+					}
+					set_interest_group_name = ig_phoenix_legions
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				#Ameion Strateor
+				else_if = {
+					limit = {
+						owner = {
+							OR = { # for amieon
+								c:C39 ?= this # ameion
+								AND = {
+									was_formed_from = C39
+									c:C92 ?= this # ambhen empire
+								}
+							}
+						}
+					}
+						set_interest_group_name = ig_ameion_strateor
+
+						set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				
+				#Klereyen Fotistrepei
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:C46 ?= this # klereyen successor states
+								c:C47 ?= this
+								c:C50 ?= this
+								c:C53 ?= this
+								c:C55 ?= this
+								c:C56 ?= this
+								c:C57 ?= this
+								c:C59 ?= this
+								c:C60 ?= this
+								c:C61 ?= this
+								AND = { # for non ameion formed ambhen empire
+									NOT = {
+										was_formed_from = C39
+									}
+									c:C92 ?= this # ambhen empire
+								}
+							}
+						}
+					}
+					set_interest_group_name = ig_klereyen_fotistrepei
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				
+				#Kheios Altreiones, Oktikehion and Arpedifer
+				else_if = {
+					limit = {
+						owner = { c:C30 ?= this }
+					}
+					set_interest_group_name = ig_kheios_altreiones
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				#Nanru Nakar Kilaiek-Mudaliars
+				else_if = {
+					limit = {
+						owner = { c:C45 ?= this }
+					}
+					set_interest_group_name = ig_nanru_nakar_kilaiek
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				#Azjakuma
+				else_if = {
+					limit = {
+						owner = { c:Y09 ?= this }
+					}
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste_ogre
+					set_ig_trait = ig_trait:ig_trait_hill_demons
+					set_ig_trait = ig_trait:ig_trait_ascetic_discipline
+				}
+				#Drozma Tur Host
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:drozma_tur
+						}
+					}
+					set_interest_group_name = ig_drozma_host
+					add_ideology = ideology_pious
+
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+				else = {
+					set_ig_trait = ig_trait:ig_trait_materiel_waste
+					set_ig_trait = ig_trait:ig_trait_veteran_consultation
+					set_ig_trait = ig_trait:ig_trait_patriotic_fervor
+				}
+			}
+			ig:ig_devout = {
+				#Anbennar - added our own already. need to do our own
+				if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:corinite
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_pious_fiction
+					set_ig_trait = ig_trait:ig_trait_divine_right
+					set_ig_trait = ig_trait:ig_trait_work_ethic
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:ravelian
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_pious_fiction
+					set_ig_trait = ig_trait:ig_trait_divine_right
+					set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:the_jadd
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_pious_fiction
+					set_ig_trait = ig_trait:ig_trait_divine_right
+					set_ig_trait = ig_trait:ig_trait_harmony 
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:kalyin_worship
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_kalyin_inequality
+					set_ig_trait = ig_trait:ig_trait_kalyin_one_truth
+					set_ig_trait = ig_trait:ig_trait_kalyin_praxes
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:runefather_worship
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_purge_the_heretic
+					set_ig_trait = ig_trait:ig_trait_heed_his_word
+					set_ig_trait = ig_trait:ig_trait_to_find_salvation
+				}
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:devouring_path
+						}
+					}
+
+					set_interest_group_name = ig_devouring_path
+
+					set_ig_trait = ig_trait:ig_trait_chi_harvest
+					set_ig_trait = ig_trait:ig_trait_ancient_wisdom
+					set_ig_trait = ig_trait:ig_trait_knowledge_power
+				}
+
+				
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:sky_domain
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_pious_fiction
+					set_ig_trait = ig_trait:ig_trait_guided_rains
+					set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+				}
+				
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:xhazobkult
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_unchecked_sacrifices
+					set_ig_trait = ig_trait:ig_trait_demonic_rituals
+					set_ig_trait = ig_trait:ig_trait_xhazobs_chosen
+				}
+				
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:zaradyrra
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_the_bloodcurse
+					set_ig_trait = ig_trait:ig_trait_spreading_the_beauty
+					set_ig_trait = ig_trait:ig_trait_art_of_war
+				}
+				
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:anzalkatsa
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_disloyal_nagas
+					set_ig_trait = ig_trait:ig_trait_reclaiming_taneyas
+					set_ig_trait = ig_trait:ig_trait_prophecy_fulfilled
+				}
+				
+				else_if = {
+					limit = {
+						owner = {
+							country_has_state_religion = rel:mother_akasik
+						}
+					}
+					set_ig_trait = ig_trait:ig_trait_shattered_orders
+					set_ig_trait = ig_trait:ig_trait_elemental_binders
+					set_ig_trait = ig_trait:ig_trait_akasik_will
+				}
+				
+				else = {
+					set_ig_trait = ig_trait:ig_trait_pious_fiction
+					set_ig_trait = ig_trait:ig_trait_divine_right
+					set_ig_trait = ig_trait:ig_trait_be_fruitful_and_multiply
+				}
+			}
+			ig:ig_industrialists = {
+				# Ravelian State
+				if = {
+					limit = {
+						owner = { c:A33 ?= this }
+					}	#need to make our own
+					remove_ideology = ideology_plutocratic
+					add_ideology = ideology_rectorate_plutocratic
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:B80 ?= this
+								c:B03 ?= this
+								c:Y32 ?= this
+								c:Y33 ?= this
+								c:C09 ?= this
+								is_country_type = company
+							}
+						}
+					}
+					remove_ideology = ideology_laissez_faire
+					add_ideology = ideology_colonialist
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}				
+				else_if = {
+					limit = {
+						owner = {
+							c:E01 ?= this
+						}
+					}
+					set_interest_group_name = ig_lake_guns
+					remove_ideology = ideology_plutocratic
+					add_ideology = ideology_triunic_guns
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = { #Technocracies
+								c:A06 ?= this
+								c:B07 ?= this
+								c:B60 ?= this
+								c:Y43 ?= this
+							}
+						}
+					}
+					remove_ideology = ideology_plutocratic
+					add_ideology = ideology_hierarchy_plutocratic
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				
+				#Kheios Chylgireiones ormam/kherka
+				else_if = {
+					limit ={
+						owner = {
+							c:C30 ?= this
+						}
+					}
+					set_interest_group_name = ig_kheios_chylgireiones
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				
+				#Nanru Nakar Kriadvai-Mudaliars
+				else_if = {
+					limit ={
+						owner = {
+							c:C45 ?= this
+						}
+					}
+					set_interest_group_name = ig_nanru_nakar_kriadvai
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				#Azjakuma
+				else_if = {
+					limit ={
+						owner = {
+							c:Y09 ?= this
+						}
+					}
+					set_interest_group_name = ig_kabiurgarko
+
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_kabiurgarko
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+				else = {
+					set_ig_trait = ig_trait:ig_trait_tax_avoidance
+					set_ig_trait = ig_trait:ig_trait_engines_of_progress
+					set_ig_trait = ig_trait:ig_trait_job_creators
+				}
+			}
+			ig:ig_intelligentsia = {
+				if = {
+					limit = {
+						owner = { c:A01 ?= this }
+					}
+					set_ig_trait = ig_trait:ig_trait_social_criticism
+					set_ig_trait = ig_trait:ig_trait_avant_garde
+					set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else_if = {
+					limit = {
+						owner = { c:A03 ?= this }
+					}
+						remove_ideology = ideology_republican
+						add_ideology = ideology_constitutionalist
+
+						set_ig_trait = ig_trait:ig_trait_social_criticism
+						set_ig_trait = ig_trait:ig_trait_avant_garde
+						set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else_if = {
+					limit = {
+						owner = { c:A33 ?= this }
+					}				
+					remove_ideology = ideology_anti_clerical
+
+					set_ig_trait = ig_trait:ig_trait_social_criticism
+					set_ig_trait = ig_trait:ig_trait_avant_garde
+					set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else_if = {
+					limit = {
+						owner = { c:F14 ?= this }
+					}
+						set_interest_group_name = ig_voltoj
+						remove_ideology = ideology_republican
+						add_ideology = ideology_the_voltoj_machine
+
+						set_ig_trait = ig_trait:ig_trait_social_criticism
+						set_ig_trait = ig_trait:ig_trait_avant_garde
+						set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else_if = {
+					limit = {
+						owner = { c:E01 ?= this }
+					}
+						set_interest_group_name = ig_lake_citizens
+						remove_ideology = ideology_anti_slavery
+						remove_ideology = ideology_anti_clerical
+						add_ideology = ideology_loyalist
+						add_ideology = ideology_triunic_citizens
+
+						set_ig_trait = ig_trait:ig_trait_xenophobia
+						set_ig_trait = ig_trait:ig_trait_avant_garde
+						set_ig_trait = ig_trait:ig_trait_bastion_of_democracy
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:sarda
+								country_has_primary_culture = cu:dolindhan
+							}
+						}
+					}
+						remove_ideology = ideology_republican
+						add_ideology = ideology_constitutionalist
+
+						set_ig_trait = ig_trait:ig_trait_social_criticism
+						set_ig_trait = ig_trait:ig_trait_avant_garde
+						set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else_if = { # Intelligentsia > Kheionist philosophers
+					limit = {
+						owner = {
+							any_primary_culture = {
+							has_discrimination_trait = heritage_kheionai_ruinborn
+							}
+						}
+					}
+						set_interest_group_name = ig_kheionai_philosophers
+						remove_ideology = ideology_anti_clerical
+						add_ideology = ideology_kheionist
+
+						set_ig_trait = ig_trait:ig_trait_social_criticism
+						set_ig_trait = ig_trait:ig_trait_avant_garde
+						set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+				else = {
+					set_ig_trait = ig_trait:ig_trait_social_criticism
+					set_ig_trait = ig_trait:ig_trait_avant_garde
+					set_ig_trait = ig_trait:ig_trait_propagandists
+				}
+			}
+			ig:ig_landowners = {
+				#Ravelian State
+				if = {
+					limit = {
+						owner = { c:A33 ?= this}
+					}	#todo make our own
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_rectorate_paternalistic
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Nahana Jadd
+				else_if = {
+					limit = {
+						owner = { c:R01 ?= this}
+					}	#todo make our own
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_ministerial_duty
+					set_ig_trait = ig_trait:ig_trait_the_fine_points_of_administration
+				}
+				else_if = {
+					limit = {
+						owner = { c:E01 ?= this}
+					}
+					set_interest_group_name = ig_lake_stewards
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_isolationist
+					add_ideology = ideology_triunic_stewards
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_societal_cohesion
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Konolkhatep
+				else_if = {
+					limit = {
+						owner = { c:L01 ?= this}
+					}
+					set_interest_group_name = ig_kheteratan_nobility
+					add_ideology = ideology_ancient_nobility
+
+					set_ig_trait = ig_trait:ig_trait_unrecognized_authority
+					set_ig_trait = ig_trait:ig_trait_land_magic
+					set_ig_trait = ig_trait:ig_trait_true_lineage
+				}
+				else_if = {
+					limit = {
+						owner = { c:C02 ?= this }
+					}	
+					add_ideology = ideology_pro_slavery
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+
+				# Elven Havenist
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:A20 ?= this	#Ibevar
+								c:A44 ?= this	#Moonhaven
+								c:A65 ?= this	#Redglades
+								c:A79 ?= this	#Cyranvar - can be changed in future to have their own
+							}
+						}
+					}
+					set_interest_group_name = ig_haven_elders
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_elven_havenist
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				# Greentide Adventurers
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:A22 ?= this #Ancardia
+								c:A24 ?= this #Newshire
+								c:A25 ?= this #Araionn
+								c:A26 ?= this #Wyvernheart
+								c:A27 ?= this #Blademarches
+								c:A28 ?= this #Rosande
+								c:A30 ?= this #Magocratic Demesne
+							}
+						}
+					}
+					remove_ideology = ideology_hierarchic
+					add_ideology = ideology_greentide_adventurers
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				# Magocratic Paternalistic
+				else_if = {
+					limit = {
+						owner = {
+							c:A30 ?= this #Magocratic Demesne
+						}
+					}
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_magocratic_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				# Anbennar Baronite
+				else_if = {
+					limit = {
+						owner = {
+							c:A01 ?= this #Anbennar
+						}
+					}
+					
+					set_interest_group_name = ig_baronites
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_magnatial
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							c:B49 ?= this #Dragon Dominion
+						}
+					}
+					
+					set_interest_group_name = ig_dragonblooded_nobility
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							c:A04 ?= this
+						}
+					}
+					
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:B98 ?= this
+								c:B89 ?= this
+							}
+						}
+					}
+					
+					set_interest_group_name = ig_planter_gentry
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:B32 ?= this
+								c:B35 ?= this
+								c:B36 ?= this
+								c:B41 ?= this
+								c:B34 ?= this
+								c:B30 ?= this
+								c:B37 ?= this
+								c:B91 ?= this
+								c:B42 ?= this
+							}
+						}
+					}
+					
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = { c:C09 ?= this }
+					}
+					
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+					add_ideology = ideology_colonialist
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = { #trade companies
+								c:B01 ?= this
+								c:B03 ?= this
+								c:B04 ?= this
+								c:B05 ?= this
+							}
+						}
+					}
+					
+					remove_ideology = ideology_paternalistic
+					remove_ideology = ideology_hierarchic
+					add_ideology = ideology_republican_paternalistic
+					add_ideology = ideology_oligarchic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							any_primary_culture = {
+								OR = {
+									has_discrimination_trait = society_eastern_wuhyun
+									has_discrimination_trait = society_western_wuhyun
+								}
+							}
+						}
+					}
+					
+					add_ideology = ideology_jingoist
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							OR = { #Technocracies
+								c:A06 ?= this
+								c:B07 ?= this
+								c:B60 ?= this
+								c:Y43 ?= this
+							}
+						}
+					}
+					
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_hierarchy_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Nahana Jadd Ministries
+				else_if = {
+					limit = {
+						owner = {
+							c:R01 ?= this
+						}
+					}
+					
+					set_interest_group_name = ig_nahana_jadd_ministries
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_raj_traditionalism
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Ghankedheni Tribes
+				else_if = {
+					limit = {
+						owner = { c:R02 ?= this }
+					}
+					
+					set_interest_group_name = ig_ghankedhen_major_families
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = {
+					limit = {
+						owner = {
+							c:F13 ?= this
+						}
+					}
+					
+					remove_ideology = ideology_patriarchal
+					add_ideology = ideology_matriarchal
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Klereyen Successor States
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:C39 ?= this # ameion 
+								c:C46 ?= this # klereyen successor states sans degithion
+								c:C47 ?= this
+								c:C53 ?= this
+								c:C55 ?= this
+								c:C56 ?= this
+								c:C57 ?= this
+								c:C59 ?= this
+								c:C60 ?= this
+								c:C61 ?= this
+								c:C92 ?= this
+							}
+						}
+					}	
+					set_interest_group_name = ig_daunarches
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Degithion
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:C50 ?= this # degithion
+								AND = {
+									was_formed_from = C50
+									c:C92 ?= this # ambhen empire
+								}
+							}
+						}
+					}															 
+					set_interest_group_name = ig_daunarches  # giving them the non monarchist version of the daunarches
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = { # kheios phylaxana/degakheion
+					limit = {
+						owner = {c:C30 ?= this }
+					}
+					
+					set_interest_group_name = ig_kheios_phylaxana
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				else_if = { # makes the rest of the kheionai republican paternalistic
+					limit = {
+						owner = {
+							any_primary_culture = { has_discrimination_trait = heritage_kheionai_ruinborn }
+							NOT = { c:C50 ?= this }
+						}
+					}
+					remove_ideology = ideology_paternalistic
+					add_ideology = ideology_republican_paternalistic
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Nanru Nakar Mlerek-Mudaliars
+				else_if = {
+					limit = {
+						owner = { c:C45 ?= this }
+					}
+					
+					set_interest_group_name = ig_nanru_nakar_mlerek
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Ynnic Iosahar
+				else_if = {
+					limit = {
+						owner = { 
+							OR = { 
+								c:B29 ?= this 
+								c:B66 ?= this
+								c:B97 ?= this
+							} 
+						}
+					}
+					set_interest_group_name = ig_iosahar
+					remove_ideology = ideology_hierarchic
+					add_ideology = ideology_ynnic_chivalry
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+				#Ynnic Lords
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:sarda
+								country_has_primary_culture = cu:dolindhan
+							}
+						}
+					}
+					set_interest_group_name = ig_ynnic_lords
+					remove_ideology = ideology_hierarchic
+					add_ideology = ideology_ynnic_chivalry
+
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+
+				else = {
+					set_ig_trait = ig_trait:ig_trait_noble_privileges
+					set_ig_trait = ig_trait:ig_trait_family_ties
+					set_ig_trait = ig_trait:ig_trait_noblesse_oblige
+				}
+			}
+			ig:ig_petty_bourgeoisie = {
+				if = {
+					limit = {
+						owner = { c:A01 ?= this}	# Anbennar dummy
+					}
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_civil_service
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				if = {
+					limit = {
+						owner = { c:E01 ?= this}
+					}
+					set_ig_trait = ig_trait:ig_trait_self_reliance
+					set_ig_trait = ig_trait:ig_trait_treasure_fleet
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+					set_interest_group_name = ig_lake_traders
+					remove_ideology = ideology_reactionary
+					remove_ideology = ideology_patriotic
+					add_ideology = ideology_laissez_faire
+					add_ideology = ideology_liberal
+					add_ideology = ideology_triunic_traders
+				}
+				#konolkhatep
+				else_if = {
+					limit = {
+						owner = { c:L01 ?= this }
+					}
+					set_ig_trait = ig_trait:ig_trait_independent_ahati
+					set_ig_trait = ig_trait:ig_trait_ahati_loans
+					set_ig_trait = ig_trait:ig_trait_ahati_contributions
+					set_interest_group_name = ig_ahati_merchants
+					remove_ideology = ideology_reactionary
+					remove_ideology = ideology_patriotic
+					add_ideology = ideology_ahati
+					add_ideology = ideology_ahati_economy
+				}
+				if = {
+					limit = {
+						owner = {
+							OR = {
+								#All Aelantiri settlers (using cultures so that later formables or whatever are affected too)
+								#TODO: look at whether this actually makes sense
+								country_has_primary_culture = cu:concordian
+								country_has_primary_culture = cu:zanlibi
+								country_has_primary_culture = cu:towerfoot_halfling
+								country_has_primary_culture = cu:valorborn
+								country_has_primary_culture = cu:steadsman
+								country_has_primary_culture = cu:horizon_elf
+								country_has_primary_culture = cu:dustman
+								country_has_primary_culture = cu:east_ynnsman
+								country_has_primary_culture = cu:pipefoot_halfling
+								country_has_primary_culture = cu:ynngarder_half_orc
+								country_has_primary_culture = cu:steel_dwarf
+								country_has_primary_culture = cu:themarian
+								country_has_primary_culture = cu:alloy_dwarf
+								country_has_primary_culture = cu:abtazari
+								country_has_primary_culture = cu:ruinscourge_gnoll
+								c:B03 ?= this
+								c:B04 ?= this
+								country_has_primary_culture = cu:neratican
+								country_has_primary_culture = cu:sornicandi
+								country_has_primary_culture = cu:glacier_gnome
+								country_has_primary_culture = cu:soot_goblin
+								country_has_primary_culture = cu:steelscale_kobold
+								country_has_primary_culture = cu:tinker_gnome
+								country_has_primary_culture = cu:dhanaenno
+								country_has_primary_culture = cu:dawn_elf
+								country_has_primary_culture = cu:kioha_harpy
+								country_has_primary_culture = cu:ozgar_orc
+							}
+						}
+					}
+					remove_ideology = ideology_reactionary
+					add_ideology = ideology_nativist
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Dwarven holds
+				else_if = {
+					limit = {
+						owner = {
+							AND = {
+								any_primary_culture = {
+									has_discrimination_trait_group = heritage_group_dwarf
+								}
+								capital ?= {	#to exclude the EoA or other countries with dwarves as a secondary culture
+									has_state_trait = state_trait_dwarven_hold
+								}
+							}
+						}
+					}
+					set_interest_group_name = ig_dwarven_cartels
+					remove_ideology = ideology_patriotic
+					add_ideology = ideology_heritage_guildship
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Klereyen Successor States
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								c:C46 ?= this # klereyen successor states
+								c:C47 ?= this
+								c:C50 ?= this
+								c:C53 ?= this
+								c:C55 ?= this
+								c:C56 ?= this
+								c:C57 ?= this
+								c:C59 ?= this
+								c:C60 ?= this
+								c:C61 ?= this
+								AND = { # for non ameion formed ambhen empire
+									NOR = {
+										was_formed_from = C39
+										was_formed_from = C50
+									}
+									c:C92 ?= this # ambhen empire
+								}
+							}
+						}
+					}
+					set_interest_group_name = ig_litekheiones_klereyen
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Ameion
+				else_if = {
+					limit = {
+						owner = {
+							OR = { # for amieon formed ambhen empire
+								c:C39 ?= this # ameion
+								AND = {
+									was_formed_from = C39
+									c:C92 ?= this # ambhen empire
+								}
+							}
+						}
+					}
+					set_interest_group_name = ig_litekheiones_ambhen
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				
+				#Kheios Thaispoteiones kimanis/lokemeion
+				else_if = {
+					limit = {
+						owner = { c:C30 ?= this }
+					}
+					set_interest_group_name = ig_kheios_thaispoteiones
+					remove_ideology = ideology_reactionary
+					add_ideology = ideology_archatiradist
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				
+				else_if = { # adding archatiradist to rest of the kheionai who need it
+					limit = {
+						owner = {
+							OR = { 
+								country_has_primary_culture = cu:alebhen
+								country_has_primary_culture = cu:devabhen
+							}
+						}
+					}
+					remove_ideology = ideology_reactionary
+					add_ideology = ideology_archatiradist
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Ynnic New Barons
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:dolindhan
+								country_has_primary_culture = cu:sarda
+							}
+						}
+					}
+					set_interest_group_name = ig_ynnic_barons
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Rzentur Burghers
+				else_if = {
+					limit = {
+						owner = {
+							country_has_primary_culture = cu:rzentur
+						}
+					}
+					set_interest_group_name = ig_rzentur_burghers
+
+					remove_ideology = ideology_reactionary
+					add_ideology = ideology_modernizer
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				#Eordan petty bourgeoise
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								any_primary_culture = {
+									has_discrimination_trait = heritage_eordan_ruinborn
+								}
+								country_has_primary_culture = cu:haraf_ne
+								country_has_primary_culture = cu:alebhen
+								country_has_primary_culture = cu:devabhen
+								country_has_primary_culture = cu:mteibhar
+							}
+						}
+					}
+
+					remove_ideology = ideology_reactionary
+					add_ideology = ideology_modernizer
+
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+				
+				else = {
+					set_ig_trait = ig_trait:ig_trait_xenophobia
+					set_ig_trait = ig_trait:ig_trait_middle_managers
+					set_ig_trait = ig_trait:ig_trait_treasury_bonds
+				}
+			}
+			ig:ig_rural_folk = {
+				if = {
+					limit = {
+						owner = { c:A01 ?= this }	#dummy
+					}
+					set_ig_trait = ig_trait:ig_trait_old_ways
+					set_ig_trait = ig_trait:ig_trait_honest_work
+					set_ig_trait = ig_trait:ig_trait_farmers_markets
+				}
+				else_if = {
+					limit = {
+						owner = { c:E01 ?= this }
+					}
+					set_interest_group_name = ig_lake_children
+					#remove_ideology = ideology_particularist
+					#add_ideology = ideology_liberal
+					add_ideology = ideology_triunic_children
+					
+					set_ig_trait = ig_trait:ig_trait_old_ways
+					set_ig_trait = ig_trait:ig_trait_honest_work
+					set_ig_trait = ig_trait:ig_trait_heaven_upon_halann
+				}
+
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:rzentur
+								country_has_primary_culture = cu:dolindhan
+								country_has_primary_culture = cu:sarda
+							}
+						}
+					}
+					set_interest_group_name = ig_landbound
+					
+					set_ig_trait = ig_trait:ig_trait_old_ways
+					set_ig_trait = ig_trait:ig_trait_honest_work
+					set_ig_trait = ig_trait:ig_trait_farmers_markets
+				}
+
+				else_if = {
+					limit = {
+						owner = {
+							OR = {
+								country_has_primary_culture = cu:rzentur
+								country_has_primary_culture = cu:dolindhan
+								country_has_primary_culture = cu:sarda
+							}
+						}
+					}
+					set_interest_group_name = ig_landbound
+					
+					set_ig_trait = ig_trait:ig_trait_old_ways
+					set_ig_trait = ig_trait:ig_trait_honest_work
+					set_ig_trait = ig_trait:ig_trait_farmers_markets
+				}
+
+				else = {
+					set_ig_trait = ig_trait:ig_trait_old_ways
+					set_ig_trait = ig_trait:ig_trait_honest_work
+					set_ig_trait = ig_trait:ig_trait_farmers_markets
+				}
+			}
+			ig:ig_trade_unions = {
+				if = {
+					limit = {
+						owner = { c:A01 ?= this }
+					}
+					set_ig_trait = ig_trait:ig_trait_work_to_rule
+					set_ig_trait = ig_trait:ig_trait_industrial_organizers
+					set_ig_trait = ig_trait:ig_trait_solidarity
+				}
+				else_if = {
+					limit = {
+						owner = { c:E01 ?= this }
+					}
+					set_interest_group_name = ig_lake_workers
+					remove_ideology = ideology_anti_slavery
+					add_ideology = ideology_triunic_workers
+
+					set_ig_trait = ig_trait:ig_trait_work_to_rule
+					set_ig_trait = ig_trait:ig_trait_industrial_organizers
+					set_ig_trait = ig_trait:ig_trait_solidarity
+				}
+				else = {
+					set_ig_trait = ig_trait:ig_trait_work_to_rule
+					set_ig_trait = ig_trait:ig_trait_industrial_organizers
+					set_ig_trait = ig_trait:ig_trait_solidarity
+				}
+			}
+		}
+	}
+}
